@@ -1,0 +1,8 @@
+{
+  "_readme": "Links for the ending buttons. Leave ca as null until the coin exists: the button then says 'coming soon'. Never put a placeholder address here. x: your X profile URL (null hides nothing; the button says 'soon').",
+  "name": "goodbye",
+  "ticker": "GOODBYE",
+  "ca": null,
+  "pumpfun": "https://pump.fun",
+  "x": null
+}

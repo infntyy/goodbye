@@ -1,0 +1,19 @@
+{
+  "name": "8",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "serve": "node tools/serve.cjs 5173",
+    "frames": "node tools/slice-frog.cjs",
+    "scenes": "node tools/render-scenes.mjs scenes-preview.png"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}

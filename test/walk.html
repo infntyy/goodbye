@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>goodbye — walk test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #2a2420; --paper: #f4ecdc; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: Nunito, system-ui, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #paper { position: absolute; inset: 0; pointer-events: none; opacity: .55; background-size: 256px 256px; }
+  #frog { position: absolute; left: 0; top: 0; transform-origin: 46.7% 97%; will-change: transform; cursor: pointer;
+          background-repeat: no-repeat; background-size: 1800% 100%; }
+  #shadow { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(42,36,32,.28), rgba(42,36,32,0)); pointer-events: none; will-change: transform; }
+  h1 { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0; text-align: center; font: 700 clamp(30px, 7vw, 46px)/1 Caveat, cursive; pointer-events: none; }
+  /* timeline progress */
+  #time { position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 50px); left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 40px)); pointer-events: none; }
+  #bar { position: relative; height: 8px; border: 1.5px solid var(--ink); border-radius: 6px 8px 5px 7px; background: rgba(255,250,238,.7); }
+  #fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: #f2a7bb; }
+  .tick { position: absolute; top: 10px; transform: translateX(-50%); font: 700 15px/1 Caveat, cursive; opacity: .8; }
+  .tick::before { content: ''; position: absolute; left: 50%; top: -12px; height: 8px; border-left: 1.5px solid var(--ink); }
+  #date { margin-top: 26px; text-align: center; font: 700 22px/1 Caveat, cursive; }
+  #hint { position: absolute; left: 0; right: 0; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); text-align: center; font-size: 14px; opacity: .8; pointer-events: none; padding: 0 16px; transition: opacity .6s; }
+  #auto { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+          font: 700 16px Nunito, sans-serif; color: var(--ink); background: #fff8ea; border: 2px solid var(--ink); border-radius: 12px 14px 11px 15px; padding: 8px 20px; cursor: pointer; }
+  #auto[aria-pressed="true"] { background: #f7c6d3; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="world"></canvas>
+  <div id="shadow"></div>
+  <div id="frog" role="button" aria-label="the frog. tap to wave"></div>
+  <div id="paper"></div>
+  <h1>goodbye</h1>
+  <div id="time" aria-hidden="true">
+    <div id="bar"><div id="fill"></div></div>
+    <div id="date">Dec 2023</div>
+  </div>
+  <div id="hint">scroll, hold ↑, or press and hold to walk · tap the frog</div>
+  <button id="auto" aria-pressed="false">auto-walk</button>
+</div>
+
+<script>
+(() => {
+  const ATLAS = '../assets/frog/frog-atlas.webp';
+  const CELL = [300, 340], ANCHOR = [140, 330], CELLS = 18;
+  // two-step cycle: sheet frames 1-7 (left leg), then the mirrored-leg frames (right leg)
+  const F = { walk: [0,1,2,3,4,5,6, 0,12,13,14,15,16,17], idle: 8, sigh: 10, wave: 11 };
+  const CYCLE = F.walk.length;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stage = document.getElementById('stage');
+  const cv = document.getElementById('world'), ctx = cv.getContext('2d');
+  const frogEl = document.getElementById('frog'), shadowEl = document.getElementById('shadow');
+  const fillEl = document.getElementById('fill'), dateEl = document.getElementById('date'), hintEl = document.getElementById('hint');
+  frogEl.style.backgroundImage = `url(${ATLAS})`;
+
+  // ---------- timeline: Dec 2023 -> Dec 2026, good times get most of the road ----------
+  // Each era: [start month index (0 = Dec 2023), end month index, share of the road]
+  const ROAD_LEN = 120; // world units for the whole walk (~65 s of walking)
+  const ERAS = [
+    { name: 'good', m0: 0,  m1: 14, share: .62 },  // Dec 2023 - Feb 2025
+    { name: 'turn', m0: 14, m1: 23, share: .18 },  // Feb 2025 - Nov 2025
+    { name: 'fall', m0: 23, m1: 36, share: .20 },  // Nov 2025 - Dec 2026
+  ];
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function monthAt(p) { // road progress 0..1 -> month index 0..36
+    let acc = 0;
+    for (const e of ERAS) { if (p <= acc + e.share) return e.m0 + (p - acc) / e.share * (e.m1 - e.m0); acc += e.share; }
+    return 36;
+  }
+  function progressAtMonth(m) { let acc = 0; for (const e of ERAS) { if (m <= e.m1) return acc + (m - e.m0) / (e.m1 - e.m0) * e.share; acc += e.share; } return 1; }
+  const label = m => { const t = 11 + Math.floor(m); return `${MONTHS[t % 12]} ${2023 + Math.floor(t / 12)}`; };
+  // year ticks on the bar
+  for (const [m, y] of [[1, '2024'], [13, '2025'], [25, '2026']]) {
+    const d = document.createElement('div'); d.className = 'tick'; d.textContent = y; d.style.left = progressAtMonth(m) * 100 + '%';
+    document.getElementById('bar').appendChild(d);
+  }
+  // weather: 0 = sunny, 1 = overcast, 2 = rain. Follows the timeline automatically.
+  const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  function weatherAt(p) { return ss(.56, .70, p) + ss(.79, .87, p); }
+
+  // ---------- paper grain (generated once, tiled) ----------
+  (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) {
+      const n = Math.random();
+      im.data[i] = 90; im.data[i+1] = 70; im.data[i+2] = 50;
+      im.data[i+3] = n > .985 ? 70 : n * 22;
+    }
+    g.putImageData(im, 0, 0);
+    document.getElementById('paper').style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+
+  // ---------- palettes: sunny / overcast / rain ----------
+  const PAL = [
+    { skyTop: '#86cdf0', skyBot: '#fde6b4', sun: '#ffcf5c', clouds: 0,  hillFar: '#a9cf8c', hillNear: '#86bb6c', grass: '#b7d98a', road: '#dccaa4', dash: '#fff6df', fog: 'rgba(253,230,180,.55)' },
+    { skyTop: '#a3b2bd', skyBot: '#e6ddc8', sun: null,      clouds: 7,  hillFar: '#a3b694', hillNear: '#8ba57a', grass: '#adc290', road: '#c8bba0', dash: '#f4eedf', fog: 'rgba(230,221,200,.6)' },
+    { skyTop: '#6f7a85', skyBot: '#b9bdbd', sun: null,      clouds: 12, hillFar: '#8d9a8f', hillNear: '#778877', grass: '#93a38a', road: '#a59f92', dash: '#e2ded4', fog: 'rgba(185,189,189,.65)' },
+  ];
+
+  // ---------- seeded random so washes/tufts don't flicker ----------
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  let W = 0, H = 0, DPR = 1, HY = 0, bg = [];
+  function washBlob(g, cx, cy, rx, ry, color, layers = 6, alpha = .18) {
+    g.fillStyle = color;
+    for (let l = 0; l < layers; l++) {
+      g.globalAlpha = alpha; g.beginPath();
+      for (let i = 0; i <= 14; i++) {
+        const a = i / 14 * Math.PI * 2, j = .82 + rnd() * .3;
+        const x = cx + Math.cos(a) * rx * j, y = cy + Math.sin(a) * ry * j;
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  function renderBackground(p) {
+    const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR;
+    const g = c.getContext('2d'); g.scale(DPR, DPR); seed = 11;
+    const sky = g.createLinearGradient(0, 0, 0, HY);
+    sky.addColorStop(0, p.skyTop); sky.addColorStop(1, p.skyBot);
+    g.fillStyle = sky; g.fillRect(0, 0, W, HY + 2);
+    if (p.sun) { washBlob(g, W * .72, HY * .55, 70, 70, p.sun, 7, .2); washBlob(g, W * .72, HY * .55, 38, 38, '#fff1b8', 4, .35); }
+    for (let i = 0; i < p.clouds; i++) { // soft grey cloud banks: clusters of feathered puffs
+      const cx = rnd() * W, cy = HY * (.12 + rnd() * .55), r = 50 + rnd() * 80;
+      for (let k = 0; k < 6; k++) {
+        const px = cx + (rnd() - .5) * r * 2.2, py = cy + (rnd() - .5) * r * .5, pr = r * (.45 + rnd() * .5);
+        const gr = g.createRadialGradient(px, py, 0, px, py, pr);
+        gr.addColorStop(0, 'rgba(92,101,110,.30)'); gr.addColorStop(.6, 'rgba(92,101,110,.16)'); gr.addColorStop(1, 'rgba(92,101,110,0)');
+        g.fillStyle = gr; g.beginPath(); g.ellipse(px, py, pr, pr * .55, 0, 0, Math.PI * 2); g.fill();
+      }
+    }
+    for (const [col, base, amp, n] of [[p.hillFar, HY - 4, 28, 5], [p.hillNear, HY + 2, 16, 7]]) {
+      g.fillStyle = col; g.globalAlpha = .85; g.beginPath(); g.moveTo(0, HY + 6);
+      for (let i = 0; i <= 40; i++) { const x = i / 40 * W; g.lineTo(x, base - Math.abs(Math.sin(i / 40 * n * Math.PI + n)) * amp - rnd() * 3); }
+      g.lineTo(W, HY + 6); g.closePath(); g.fill(); g.globalAlpha = 1;
+    }
+    g.fillStyle = p.grass; g.fillRect(0, HY, W, H - HY);
+    for (let i = 0; i < 26; i++) washBlob(g, rnd() * W, HY + 10 + rnd() * (H - HY), 40 + rnd() * 90, 10 + rnd() * 30, p.hillNear, 2, .12);
+    g.strokeStyle = '#2a2420'; g.lineWidth = 1.4; g.globalAlpha = .55; g.beginPath(); g.moveTo(0, HY + 1);
+    for (let i = 1; i <= 30; i++) g.lineTo(i / 30 * W, HY + 1 + (rnd() - .5) * 1.4);
+    g.stroke(); g.globalAlpha = 1;
+    return c;
+  }
+
+  // ---------- projection ----------
+  const Z0 = 1, FROG_Z = 1.35, ROAD_HALF = 1;
+  let PX = 1;
+  const sy = z => HY + (H - HY) * Z0 / z;
+  const sx = (x, z) => W / 2 + x * PX * Z0 / z;
+
+  let frogH = 300, frogScale = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    HY = Math.round(H * .42);
+    PX = Math.max(W * .46, 190);
+    bg = PAL.map(renderBackground);
+    frogH = Math.min(Math.max(H * .34, 170), W * .66, 340); frogScale = frogH / CELL[1];
+    frogEl.style.width = CELL[0] * frogScale + 'px'; frogEl.style.height = frogH + 'px';
+    const sw = frogH * .55; shadowEl.style.width = sw + 'px'; shadowEl.style.height = sw * .22 + 'px';
+  }
+
+  seed = 99;
+  const tufts = Array.from({ length: 46 }, () => ({ x: (rnd() < .5 ? -1 : 1) * (1.25 + rnd() * 3.2), z: rnd() * 40, h: .12 + rnd() * .12 }));
+  const POST_GAP = 4.5, DASH_GAP = 2.4, DASH_LEN = 1.0, FAR = 42;
+
+  function drawRoad(p) {
+    const zb = .62;
+    ctx.fillStyle = p.road; ctx.beginPath();
+    ctx.moveTo(sx(-ROAD_HALF, zb), sy(zb)); ctx.lineTo(W / 2, HY); ctx.lineTo(sx(ROAD_HALF, zb), sy(zb)); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#2a2420'; ctx.lineCap = 'round';
+    for (const s of [-1, 1]) {
+      ctx.lineWidth = 2.2; ctx.globalAlpha = .8; ctx.beginPath();
+      ctx.moveTo(sx(s * ROAD_HALF, zb), sy(zb)); ctx.quadraticCurveTo(sx(s * ROAD_HALF * 1.02, 3), sy(3), W / 2 + s * .5, HY + .5); ctx.stroke();
+      ctx.lineWidth = 1; ctx.globalAlpha = .35; ctx.beginPath();
+      ctx.moveTo(sx(s * ROAD_HALF * 1.015, zb), sy(zb) + 2); ctx.lineTo(W / 2 + s, HY + 1); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    const off = dist % DASH_GAP;
+    ctx.fillStyle = p.dash; ctx.strokeStyle = 'rgba(42,36,32,.45)'; ctx.lineWidth = 1;
+    for (let k = 0; k < FAR / DASH_GAP; k++) {
+      const z1 = zb + k * DASH_GAP - off, z2 = z1 + DASH_LEN;
+      if (z2 < zb) continue;
+      const a = Math.max(z1, zb), hw = .035;
+      ctx.beginPath();
+      ctx.moveTo(sx(-hw, a), sy(a)); ctx.lineTo(sx(hw, a), sy(a)); ctx.lineTo(sx(hw, z2), sy(z2)); ctx.lineTo(sx(-hw, z2), sy(z2));
+      ctx.closePath(); ctx.fill(); if (z2 < 12) ctx.stroke();
+    }
+  }
+  function drawProps() {
+    const items = [];
+    const poff = dist % POST_GAP;
+    for (let k = 0; k < FAR / POST_GAP; k++) {
+      const z = .7 + k * POST_GAP - poff;
+      if (z > .55) { items.push({ t: 'post', x: -1.55, z }); items.push({ t: 'post', x: 1.55, z }); }
+    }
+    for (const t of tufts) { const z = ((t.z - dist) % 40 + 40) % 40 + .6; items.push({ t: 'tuft', x: t.x, z, h: t.h }); }
+    items.sort((a, b) => b.z - a.z);
+    ctx.strokeStyle = '#2a2420'; ctx.lineCap = 'round';
+    for (const it of items) {
+      const s = PX * Z0 / it.z, x = sx(it.x, it.z), y = sy(it.z);
+      if (y > H + 40 || x < -60 || x > W + 60) continue;
+      ctx.globalAlpha = Math.min(1, (FAR - it.z) / 10);
+      if (it.t === 'post') {
+        const h = .42 * s, w = Math.max(1.5, .05 * s);
+        ctx.fillStyle = '#9b7653'; ctx.fillRect(x - w / 2, y - h, w, h);
+        ctx.lineWidth = Math.max(.8, w * .22); ctx.strokeRect(x - w / 2, y - h, w, h);
+      } else {
+        const h = it.h * s; ctx.lineWidth = Math.max(.7, .012 * s);
+        ctx.beginPath();
+        ctx.moveTo(x - h * .25, y - h * .55); ctx.lineTo(x, y); ctx.lineTo(x, y - h); ctx.moveTo(x, y); ctx.lineTo(x + h * .3, y - h * .7);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  const drops = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), v: .8 + Math.random() * .6 }));
+  function drawRain(a, dt) {
+    if (a <= .01 || reduced) return;
+    const n = Math.round(drops.length * a);
+    ctx.strokeStyle = `rgba(70,80,95,${.25 + .3 * a})`; ctx.lineWidth = 1.1; ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const d = drops[i];
+      d.y += d.v * dt * 1.4; d.x -= dt * .05; if (d.y > 1) { d.y -= 1; d.x = Math.random(); } if (d.x < 0) d.x += 1;
+      const x = d.x * W, y = d.y * H; ctx.moveTo(x, y); ctx.lineTo(x - 3, y + 14);
+    }
+    ctx.stroke();
+  }
+
+  // ---------- frog state machine ----------
+  const STRIDE = 1.6;          // world units per full two-step cycle
+  const BASE_SPEED = 1.85;     // world units / s: ~16 frames/s, a brisk ~0.43s per step
+  let v = 0, dist = 0, phase = 0;
+  let holdKey = false, holdPointer = false, wheelBudget = 0, auto = false;
+  let state = 'idle', stateT = 0, sighed = true, waveT = 0, arrived = false;
+
+  const wantsWalk = () => !arrived && (holdKey || holdPointer || wheelBudget > 0 || auto);
+  function setState(s) { if (state !== s) { state = s; stateT = 0; } }
+
+  function update(dt) {
+    wheelBudget = Math.max(0, wheelBudget - dt);
+    const walking = wantsWalk() && waveT <= 0;
+    const prevPhase = phase;
+    if (walking) v += (BASE_SPEED - v) * Math.min(1, dt * 7);
+    else if (v > 0) v = Math.max(v + (0 - v) * Math.min(1, dt * 5), .7 * BASE_SPEED); // finish the step
+    dist = Math.min(dist + v * dt, ROAD_LEN); phase = dist / STRIDE;
+    if (!walking && v > 0 && Math.floor(phase * 2) > Math.floor(prevPhase * 2)) { // land on either foot
+      phase = Math.floor(phase * 2) / 2; dist = phase * STRIDE; v = 0;
+    }
+    if (dist >= ROAD_LEN && !arrived) { // end of the road
+      arrived = true; v = 0; auto = false; waveT = 1.6;
+      autoBtn.textContent = 'walk again'; autoBtn.setAttribute('aria-pressed', false);
+    }
+    stateT += dt;
+    if (waveT > 0) { waveT -= dt; setState('wave'); }
+    else if (v > .02) { setState('walk'); sighed = false; }
+    else if (state === 'walk' || state === 'wave') setState('stopped');
+    else if (state === 'stopped' && stateT > .55 && !sighed) { setState('sigh'); sighed = true; }
+    else if (state === 'sigh' && stateT > 1.5) setState('idle');
+    else if (state === 'stopped' && sighed && stateT > .2) setState('idle');
+  }
+
+  function frameIndex() {
+    switch (state) {
+      case 'walk': return F.walk[Math.floor((phase % 1 + 1) % 1 * CYCLE) % CYCLE];
+      case 'sigh': return F.sigh;
+      case 'wave': return F.wave;
+      case 'stopped': return F.walk[0];
+      default: return F.idle;
+    }
+  }
+
+  let lastFrame = -1;
+  function placeFrog(t) {
+    const k = frameIndex();
+    if (k !== lastFrame) { frogEl.style.backgroundPosition = `${k / (CELLS - 1) * 100}% 0`; lastFrame = k; }
+    const gx = W / 2, gy = Math.min(sy(FROG_Z) + 6, H - 96);
+    let rot = 0, bob = 0, sclY = 1;
+    if (!reduced) {
+      if (state === 'walk') { const p = phase * Math.PI * 2; rot = Math.sin(p) * 1.4; bob = -Math.abs(Math.sin(p * 2)) * 2.5; }
+      else if (state === 'idle') sclY = 1 + Math.sin(t * 2.1) * .008;
+      else if (state === 'sigh') sclY = 1 - Math.sin(Math.min(stateT / 1.2, 1) * Math.PI) * .025;
+      else if (state === 'wave') rot = Math.sin(t * 14) * 1.2;
+    }
+    const left = gx - ANCHOR[0] * frogScale, top = gy - ANCHOR[1] * frogScale + bob;
+    frogEl.style.transform = `translate3d(${left}px,${top}px,0) rotate(${rot}deg) scale(1,${sclY})`;
+    const sw = frogH * .55;
+    shadowEl.style.transform = `translate3d(${gx - sw / 2}px,${gy - sw * .11}px,0)`;
+  }
+
+  // ---------- loop ----------
+  let last = performance.now(), lastLabel = '';
+  function tick(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    update(dt);
+    const p = dist / ROAD_LEN, w = weatherAt(p), i0 = Math.min(1, Math.floor(w)), f = w - i0;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalAlpha = 1; ctx.drawImage(bg[i0], 0, 0, W, H);
+    if (f > .01) { ctx.globalAlpha = f; ctx.drawImage(bg[i0 + 1], 0, 0, W, H); ctx.globalAlpha = 1; }
+    const pal = PAL[Math.round(w)];
+    drawRoad(pal); drawProps();
+    const hz = ctx.createLinearGradient(0, HY - 30, 0, HY + 40);
+    hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(.5, pal.fog); hz.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = hz; ctx.fillRect(0, HY - 30, W, 70);
+    drawRain(Math.max(0, w - 1), dt);
+    placeFrog(now / 1000);
+    fillEl.style.width = (p * 100).toFixed(2) + '%';
+    const lbl = label(Math.min(monthAt(p), 36));
+    if (lbl !== lastLabel) { dateEl.textContent = lbl; lastLabel = lbl; }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- input ----------
+  const hideHint = () => { hintEl.style.opacity = 0; };
+  addEventListener('wheel', e => { e.preventDefault(); hideHint(); wheelBudget = Math.min(wheelBudget + Math.min(Math.abs(e.deltaY), 120) / 120 * .28, .9); }, { passive: false });
+  const WALK_KEYS = ['ArrowUp', 'w', 'W', ' '];
+  addEventListener('keydown', e => {
+    if (!WALK_KEYS.includes(e.key) || (e.key === ' ' && e.target.tagName === 'BUTTON')) return;
+    e.preventDefault(); hideHint(); holdKey = true;
+  });
+  addEventListener('keyup', e => { if (WALK_KEYS.includes(e.key)) holdKey = false; });
+  addEventListener('blur', () => { holdKey = holdPointer = false; });
+
+  let downAt = 0, downOnFrog = false, pid = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('#auto')) return;
+    downOnFrog = e.target === frogEl; downAt = performance.now(); pid = e.pointerId;
+    if (!downOnFrog) { holdPointer = true; hideHint(); }
+    stage.setPointerCapture(e.pointerId);
+  });
+  const release = e => {
+    if (e.pointerId !== pid) return; pid = null;
+    if (downOnFrog && performance.now() - downAt < 400) waveT = 1.4;
+    holdPointer = false; downOnFrog = false;
+  };
+  stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
+  stage.addEventListener('contextmenu', e => e.preventDefault());
+
+  // ---------- the one control: auto-walk ----------
+  const autoBtn = document.getElementById('auto');
+  autoBtn.onclick = () => {
+    if (arrived) { arrived = false; dist = 0; phase = 0; autoBtn.textContent = 'auto-walk'; }
+    auto = !auto; autoBtn.setAttribute('aria-pressed', auto); hideHint();
+  };
+
+  addEventListener('resize', resize);
+  resize();
+  // preview only: ?at=0.85 starts the walk 85% of the way down the road
+  const at = parseFloat(new URLSearchParams(location.search).get('at'));
+  if (at > 0 && at < 1) { dist = Math.floor(at * ROAD_LEN / STRIDE) * STRIDE; phase = dist / STRIDE; }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

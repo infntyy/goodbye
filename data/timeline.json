@@ -1,0 +1,1069 @@
+{
+  "_readme": "Everything the walk shows comes from this file. Edit freely. Dates are YYYY-MM-DD (use the 15th when only the month is known). 'kind': memory = a sourced event shown as a roadside polaroid; mood = the frog's feeling, not a factual claim (no source needed, keep it unspecific: no names). 'scene' picks the animated scene in js/scenes.js. Coins show as roadside billboards; 'animal' is the coin's famous animal, redrawn as our own ink doodle (see js/scenes.js). 'critters' are those animals standing in the fields by their coin's month (side 1 = right, -1 = left, mood 'sad' in the rain, prop stump/mud); tapping one opens its coin. Prices are rough (~) and only feed the roadside signposts. Coins with a 'board' id are pinned as notes on that community board instead of getting a billboard (no animal, text only); a board's notes sit at the board's date, while each note shows its own month. 'worn' (1 or 2) fades a board as the years go on and 'scraps' adds torn-off pieces where notes used to be; a coin with 'ripped': true shows as a half-torn note (looks only, no claim). A board with 'empty': true is the bare, rain-soaked board of the fall era (a mood, no claims). 'otherRoads' are big memecoins that live on other chains: they show on the fingerpost at the very start of the walk, where the frog takes the Solana road. 'confidence': 'low' marks a fact with only one weak source.",
+  "start": "2023-12-01",
+  "end": "2026-12-04",
+  "eras": [
+    {
+      "id": "good",
+      "until": "2025-01-31",
+      "share": 0.62,
+      "weather": "sunny"
+    },
+    {
+      "id": "turn",
+      "until": "2025-10-31",
+      "share": 0.18,
+      "weather": "overcast"
+    },
+    {
+      "id": "fall",
+      "until": "2026-12-04",
+      "share": 0.2,
+      "weather": "rain"
+    }
+  ],
+  "memories": [
+    {
+      "id": "saga",
+      "kind": "memory",
+      "date": "2023-12-15",
+      "scene": "sunrise",
+      "title": "the phone that sold out",
+      "text": "BONK mania. The Saga phone came with 30 million BONK, and the bag was suddenly worth more than the phone. The phone nobody wanted sold out overnight.",
+      "sources": [
+        {
+          "label": "The Block: Solana phone sells out in US",
+          "url": "https://www.theblock.co/post/267784/solana-phone-sells-out-in-us-as-traders-spot-arbitrage-with-bonks-skyrocketing-price"
+        },
+        {
+          "label": "CoinDesk: Saga sales surge as traders chase BONK",
+          "url": "https://coindesk.com/markets/2023/12/14/sales-of-solana-phone-surge-as-traders-chase-bonk-arbitrage/"
+        }
+      ]
+    },
+    {
+      "id": "pumpfun",
+      "kind": "memory",
+      "date": "2024-01-19",
+      "scene": "launchpad",
+      "title": "anyone can make a coin",
+      "text": "pump.fun opened. A name, a ticker, a picture, a short description, and you had a coin. No presale. We thought it was the funniest thing ever.",
+      "sources": [
+        {
+          "label": "Decrypt: What is pump.fun?",
+          "url": "https://decrypt.co/resources/what-is-pump-fun-the-solana-meme-coin-factory"
+        }
+      ]
+    },
+    {
+      "id": "jup",
+      "kind": "memory",
+      "date": "2024-01-31",
+      "scene": "parachutes",
+      "title": "free tokens from the sky",
+      "text": "The Jupiter airdrop landed in about 955,000 wallets. A billion JUP floating down. Everyone checked their wallet at once.",
+      "sources": [
+        {
+          "label": "Decrypt: Jupiter airdrop, what you need to know",
+          "url": "https://decrypt.co/214841/jupiter-airdrop-what-you-need-know-about-solana-jup-token-launch"
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "kind": "memory",
+      "date": "2024-03-14",
+      "scene": "carnival",
+      "title": "memecoin season",
+      "text": "March 2024. Memecoin presales pulled in over $100 million in three days. Every animal had a coin, every coin had a group chat, every group chat had a plan.",
+      "sources": [
+        {
+          "label": "FXStreet: memecoin mania sends BOME past $1B",
+          "url": "https://www.fxstreet.com/cryptocurrencies/news/memecoin-mania-briefly-sends-book-of-meme-past-1-billion-in-market-cap-amid-insider-trading-controversy-202403181243"
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "mood",
+      "date": "2024-06-15",
+      "scene": "campfire",
+      "title": "we held together",
+      "text": "Back then you held a coin with people. Late nights, bad memes, raids, inside jokes. Nobody knew what they were doing and that was the point."
+    },
+    {
+      "id": "record",
+      "kind": "memory",
+      "date": "2024-11-21",
+      "scene": "fireworks",
+      "title": "a new record",
+      "text": "SOL climbed past its 2021 high of about $260 and kept going, above $263. Two years after people called it dead.",
+      "sources": [
+        {
+          "label": "The Block: Solana jumps 11% to reach all-time high",
+          "url": "https://www.theblock.co/post/327797/solana-jumps-11-to-reach-all-time-high-amid-market-rally"
+        },
+        {
+          "label": "Decrypt: Solana hits all-time high two years after FTX",
+          "url": "https://decrypt.co/292874/solana-hits-all-time-high-price"
+        }
+      ]
+    },
+    {
+      "id": "packed",
+      "kind": "memory",
+      "date": "2025-01-01",
+      "scene": "party",
+      "title": "the party is packed",
+      "text": "pump.fun was everywhere. On its busiest day about 70,000 new coins were made, and on January 24 it took a record $15.5 million in fees in a single day.",
+      "sources": [
+        {
+          "label": "The Block: pump.fun sets $15.5M single-day revenue record",
+          "url": "https://www.theblock.co/post/337065/pump-fun-set-single-day-revenue-record-raking-in-15-5-million-in-fees-following-anniversary"
+        },
+        {
+          "label": "Fortune: Solana dips as memecoin trading cools (peak launches)",
+          "url": "https://fortune.com/crypto/2025/02/26/solana-dips-memecoin-trading-cools-libra/"
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "kind": "memory",
+      "date": "2025-01-19",
+      "scene": "peak",
+      "title": "the top of the hill",
+      "text": "A presidential memecoin launched on Solana. DEX volume and TVL hit records and SOL touched its all-time high, near $294. The loudest weekend we ever had.",
+      "sources": [
+        {
+          "label": "Cointelegraph: presidential memecoin launch, SOL new all-time high",
+          "url": "https://cointelegraph.com/news/official-trump-memecoin-launch-breaks-records-as-solana-sol-rallies-to-new-all-time-high"
+        },
+        {
+          "label": "Yahoo Finance: can SOL reclaim its $294 all-time high?",
+          "url": "https://finance.yahoo.com/markets/crypto/articles/solana-sol-reclaim-294-time-134421749.html"
+        }
+      ]
+    },
+    {
+      "id": "thinning",
+      "kind": "memory",
+      "date": "2025-04-07",
+      "scene": "balloons",
+      "title": "the party thins out",
+      "text": "pump.fun's daily fees fell about 99% from the January high. Daily launches dropped from over 71,000 to about 26,000. In April SOL slipped under $100.",
+      "sources": [
+        {
+          "label": "Decrypt: Solana hits yearly low as 'perfect storm' batters price",
+          "url": "https://decrypt.co/309400/solana-price-hits-yearly-low-as-perfect-storm-batters-price"
+        },
+        {
+          "label": "CryptoSlate: Solana slides under $100",
+          "url": "https://cryptoslate.com/solana-slides-under-100-amid-global-trade-tensions-and-on-chain-activity-slump/"
+        },
+        {
+          "label": "Fortune: daily token launches fall",
+          "url": "https://fortune.com/crypto/2025/02/26/solana-dips-memecoin-trading-cools-libra/"
+        }
+      ]
+    },
+    {
+      "id": "rugs",
+      "kind": "memory",
+      "date": "2025-05-07",
+      "scene": "rug",
+      "title": "the rugs",
+      "text": "A Solidus Labs report found about 98.6% of pump.fun tokens showed rug-pull or pump-and-dump traits. Of seven million launches, only about 97,000 kept $1,000 of liquidity.",
+      "sources": [
+        {
+          "label": "Solidus Labs: 2025 Rug Pull Report",
+          "url": "https://www.soliduslabs.com/reports/solana-rug-pulls-pump-dumps-crypto-compliance"
+        },
+        {
+          "label": "CoinDesk: 98% of tokens on pump.fun rug pulls or fraud, report says",
+          "url": "https://hotfix.coindesk.com/business/2025/05/07/98-of-tokens-on-pump-fun-have-been-rug-pulls-or-an-act-of-fraud-new-report-says"
+        }
+      ]
+    },
+    {
+      "id": "etf",
+      "kind": "memory",
+      "date": "2025-10-28",
+      "scene": "cheer",
+      "title": "one last cheer",
+      "text": "The first US spot Solana ETF started trading on the NYSE, with about $69.5 million in on its first day. SOL barely moved, around $194.",
+      "sources": [
+        {
+          "label": "The Block: spot Solana ETF draws $69.5M on debut",
+          "url": "https://www.theblock.co/amp/post/376731/bitwise-spot-solana-etf-69-5-million-usd-first-day-inflows-hbar-litecoin"
+        },
+        {
+          "label": "Decrypt: ETF draws $69M, SOL at $194",
+          "url": "https://decrypt.co/346552/bitwise-solana-etf-draws-69m-debut-outpacing-rival-funds-launch"
+        }
+      ]
+    },
+    {
+      "id": "megaphone",
+      "kind": "mood",
+      "date": "2026-02-15",
+      "scene": "megaphone",
+      "title": "nobody holds anymore",
+      "text": "Now everyone just follows whoever is loudest. Buy the call, dump on the next guy, find a new call. No group chat, no inside jokes. Just a megaphone."
+    },
+    {
+      "id": "slide",
+      "kind": "memory",
+      "date": "2026-06-15",
+      "scene": "empty",
+      "title": "the long slide",
+      "text": "Ten months in a row of SOL going down. The carnival is still standing, but nobody is buying tickets.",
+      "sources": [
+        {
+          "label": "KuCoin: SOL's August rally ended a ten-month losing streak",
+          "url": "https://www.kucoin.com/blog/solana-price-drops-100-sol-rally-pullback"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "kind": "mood",
+      "date": "2026-09-15",
+      "scene": "coldfire",
+      "title": "the fire went out",
+      "text": "Every coin rugs, or that's how it feels. The communities went quiet one by one. The campfire is just ash and a few cans."
+    },
+    {
+      "id": "under100",
+      "kind": "memory",
+      "date": "2026-10-29",
+      "scene": "sign100",
+      "title": "under $100 again",
+      "text": "SOL closed at about $95 and lost the $100 floor again.",
+      "sources": [
+        {
+          "label": "24/7 Wall St: Solana drops back below $100",
+          "url": "https://247wallst.com/cards/solana-lost-6-78-in-a-day-to-95-37-surrendering-the-100-sol-crypto-move-01m659g27x3xtngka6pjyb82vv"
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "kind": "memory",
+      "date": "2026-12-04",
+      "scene": "horizon",
+      "title": "today",
+      "text": "SOL in the low $60s, roughly 78% below its high. Thanks for the memories. goodbye.",
+      "sources": [
+        {
+          "label": "CoinMarketCap: Solana latest (about $64.87, Dec 4 2026)",
+          "url": "https://coinmarketcap.com/cmc-ai/solana/latest-updates/"
+        },
+        {
+          "label": "CoinGecko: Solana historical data",
+          "url": "https://www.coingecko.com/en/coins/solana/historical_data"
+        }
+      ]
+    }
+  ],
+  "coins": [
+    {
+      "ticker": "SAMO",
+      "date": "2021-04-01",
+      "board": "early24",
+      "note": "already here since 2021",
+      "sources": [
+        {
+          "label": "CoinDesk: Samoyedcoin launch date",
+          "url": "https://www.coindesk.com/price/samoyedcoin"
+        },
+        {
+          "label": "Solana Compass: Samoyedcoin",
+          "url": "https://solanacompass.com/projects/samoyedcoin"
+        }
+      ]
+    },
+    {
+      "ticker": "BONK",
+      "date": "2023-12-14",
+      "animal": "shiba",
+      "note": "30M of it made a phone sell out",
+      "sources": [
+        {
+          "label": "CoinDesk: Saga sales surge with BONK",
+          "url": "https://coindesk.com/markets/2023/12/14/sales-of-solana-phone-surge-as-traders-chase-bonk-arbitrage/"
+        }
+      ]
+    },
+    {
+      "ticker": "PONKE",
+      "date": "2023-12-15",
+      "board": "early24",
+      "note": "born Dec 2023, later past $300M",
+      "sources": [
+        {
+          "label": "crypto.news: how PONKE reached a $300M market cap",
+          "url": "https://crypto.news/how-solana-meme-coin-reached-a-300m-market-cap/"
+        },
+        {
+          "label": "Bybit Learn: what is PONKE",
+          "url": "https://www.bybit.com/en/learn/memes/what-is-ponke-crypto"
+        }
+      ]
+    },
+    {
+      "ticker": "MYRO",
+      "date": "2024-01-05",
+      "board": "early24",
+      "note": "new high, #3 Solana meme",
+      "sources": [
+        {
+          "label": "U.Today: MYRO soars 75%, third-largest Solana meme",
+          "url": "https://u.today/solana-meme-coin-myro-myro-soars-by-75-new-bonk"
+        }
+      ]
+    },
+    {
+      "ticker": "WEN",
+      "date": "2024-01-26",
+      "board": "early24",
+      "note": "first on Jupiter's launchpad, ~1M wallets",
+      "sources": [
+        {
+          "label": "Decrypt: over a million wallets eligible for WEN",
+          "url": "https://decrypt.co/214282/wen-token-over-million-wallets-eligible-solana-meme-coin-airdrop"
+        },
+        {
+          "label": "CoinDesk: WEN supply burned after airdrop",
+          "url": "https://hotfix.coindesk.com/markets/2024/01/27/around-17-of-wen-token-supply-could-be-burned-after-airdrop-data-suggests"
+        }
+      ]
+    },
+    {
+      "ticker": "WIF",
+      "date": "2024-03-06",
+      "animal": "hatdog",
+      "note": "passed $1B, then about $2.6B by mid-March",
+      "sources": [
+        {
+          "label": "CoinDesk: dogwifhat surges to record",
+          "url": "https://www.coindesk.com/markets/2024/03/06/solana-meme-coin-dogwifhat-surges-48-outperforming-bonk-doge"
+        },
+        {
+          "label": "CoinDesk: WIF becomes 4th-largest meme coin",
+          "url": "https://www.coindesk.com/markets/2024/03/13/dogwifhat-becomes-4th-largest-meme-coin-as-community-completes-fundraising-for-las-vegas-sphere-showing"
+        }
+      ]
+    },
+    {
+      "ticker": "BOME",
+      "date": "2024-03-16",
+      "animal": "book",
+      "note": "about $4M to over $1B in three days",
+      "sources": [
+        {
+          "label": "FXStreet: BOME briefly past $1B",
+          "url": "https://www.fxstreet.com/cryptocurrencies/news/memecoin-mania-briefly-sends-book-of-meme-past-1-billion-in-market-cap-amid-insider-trading-controversy-202403181243"
+        }
+      ]
+    },
+    {
+      "ticker": "SLERF",
+      "date": "2024-03-18",
+      "animal": "sloth",
+      "note": "dev burned ~$10M by mistake, still traded $2B",
+      "sources": [
+        {
+          "label": "The Block: Slerf accidentally burns $10M of presale funds",
+          "url": "https://www.theblock.co/post/283025/solana-memecoin-slerf-burn"
+        },
+        {
+          "label": "Decrypt: Slerf racks up $2B in volume despite the burn",
+          "url": "https://decrypt.co/222207/solana-meme-coin-slerf-racks-up-2-billion-in-volume-despite-dev-burning-presale-funds"
+        }
+      ]
+    },
+    {
+      "ticker": "BODEN",
+      "date": "2024-03-25",
+      "board": "spring24",
+      "note": "election-season coin, past $250M",
+      "sources": [
+        {
+          "label": "Cointelegraph: parody token passes $250M",
+          "url": "https://cointelegraph.com/news/solana-memecoin-craze-continues-biden-parody-token-reaching-250-million-market-cap"
+        }
+      ]
+    },
+    {
+      "ticker": "MEW",
+      "date": "2024-03-26",
+      "board": "spring24",
+      "note": "a cat coin in dog season",
+      "sources": [
+        {
+          "label": "CoinDesk: MEW launch date",
+          "url": "https://www.coindesk.com/price/mew"
+        },
+        {
+          "label": "KuCoin Learn: what is MEW",
+          "url": "https://www.kucoin.com/learn/crypto/what-is-cat-in-a-dogs-world-mew-memecoin-on-solana"
+        }
+      ]
+    },
+    {
+      "ticker": "MANEKI",
+      "date": "2024-04-26",
+      "board": "spring24",
+      "note": "past $240M within days",
+      "sources": [
+        {
+          "label": "KuCoin: MANEKI launch date",
+          "url": "https://www.kucoin.com/price/MANEKI"
+        },
+        {
+          "label": "AMBCrypto: MANEKI passes $240M days after launch",
+          "url": "https://ambcrypto.com/?p=387300"
+        }
+      ]
+    },
+    {
+      "ticker": "MICHI",
+      "date": "2024-05-15",
+      "board": "spring24",
+      "note": "record $0.58 in May",
+      "sources": [
+        {
+          "label": "crypto.news: MICHI monthly gains, May all-time high",
+          "url": "https://crypto.news/michi-monthly-gains-surpass-66-as-whale-activity-intensifies/"
+        }
+      ]
+    },
+    {
+      "ticker": "POPCAT",
+      "date": "2024-07-21",
+      "animal": "popcat",
+      "note": "came close to $1B",
+      "sources": [
+        {
+          "label": "Benzinga: POPCAT and WIF soaring in 2024",
+          "url": "https://www.benzinga.com/markets/cryptocurrency/24/09/41017872/solana-memecoins-popcat-and-dogwifhat-are-soaring-in-2024-one-even-surged-12882-but-why-ar"
+        }
+      ]
+    },
+    {
+      "ticker": "MOODENG",
+      "date": "2024-09-28",
+      "animal": "hippo",
+      "note": "named after a baby hippo, past $300M",
+      "sources": [
+        {
+          "label": "CoinDesk: Moo Deng coin zooms to $100M",
+          "url": "https://hotfix.coindesk.com/markets/2024/09/26/crypto-inspired-by-moo-deng-zooms-to-100m-as-hippo-meme-takes-over-internet"
+        },
+        {
+          "label": "Transak: MOODENG passes $320M on Sep 28",
+          "url": "https://transak.com/eu/blog/what-is-moodeng-baby-hippo-becomes-a-solana-meme-coin"
+        }
+      ]
+    },
+    {
+      "ticker": "PNUT",
+      "date": "2024-11-14",
+      "animal": "squirrel",
+      "note": "launched Nov 1, peaked near $2.27B two weeks later",
+      "sources": [
+        {
+          "label": "Cointelegraph: the silliest memecoins of 2024",
+          "url": "https://cointelegraph.com/news/fartcoin-pnut-wyac-silliest-memecoins-2024"
+        }
+      ]
+    },
+    {
+      "ticker": "GOAT",
+      "date": "2024-11-18",
+      "animal": "goat",
+      "note": "launched in October, about $1.3B in November",
+      "sources": [
+        {
+          "label": "Fortune: Fartcoin hits $1B as memecoin market explodes",
+          "url": "https://fortune.com/crypto/2024/12/19/fartcoin-1-billion-market-cap-memecoin-market-explodes/"
+        }
+      ]
+    },
+    {
+      "ticker": "CHILLGUY",
+      "date": "2024-11-20",
+      "board": "winter24",
+      "note": "pump.fun, ~$500M in five days",
+      "sources": [
+        {
+          "label": "Crypto Briefing: CHILLGUY hits $500M market cap",
+          "url": "https://cryptobriefing.com/tiktok-meme-token-chillguy"
+        },
+        {
+          "label": "Cointelegraph: CHILLGUY peak by Nov 27",
+          "url": "https://cointelegraph.com/news/trader-gains-5-million-solana-memecoin-chill-guy"
+        }
+      ]
+    },
+    {
+      "ticker": "BONK",
+      "date": "2024-11-25",
+      "animal": "shiba",
+      "note": "top Solana meme again, about $3.9B",
+      "sources": [
+        {
+          "label": "CoinMarketCap Academy: BONK passes dogwifhat",
+          "url": "https://coinmarketcap.com/academy/article/bonk-surges-past-dogwifhat-as-solanas-top-meme-coin-fueling-market-buzz-as-sol-approaches-all-time-high"
+        }
+      ]
+    },
+    {
+      "ticker": "FARTCOIN",
+      "date": "2024-12-19",
+      "animal": "puff",
+      "note": "made on pump.fun, passed $1B",
+      "sources": [
+        {
+          "label": "Fortune: Fartcoin passes $1B market cap",
+          "url": "https://fortune.com/crypto/2024/12/19/fartcoin-1-billion-market-cap-memecoin-market-explodes/"
+        }
+      ]
+    },
+    {
+      "ticker": "AI16Z",
+      "date": "2025-01-02",
+      "board": "winter24",
+      "note": "AI-agent coin, ~$2.4B, then down 75–90% by Feb",
+      "sources": [
+        {
+          "label": "KuCoin: AI16Z peaked near $2.4B",
+          "url": "https://www.kucoin.com/news/flash/ai16z-token-once-worth-2-4-billion-declared-dead-by-founder"
+        },
+        {
+          "label": "Cointelegraph: AI agent tokens down up to 90% from highs",
+          "url": "https://cointelegraph.com/news/ai-tokens-down-90-from-highs"
+        },
+        {
+          "label": "The Block: AI agent tokens reel from a steep correction (Jan 2025)",
+          "url": "https://www.theblock.co/post/334213/ai-agent-tokens-reel-from-a-steep-market-correction"
+        }
+      ]
+    },
+    {
+      "ticker": "GIGA",
+      "date": "2025-01-03",
+      "board": "winter24",
+      "note": "record high on Jan 3, 2025",
+      "confidence": "low",
+      "sources": [
+        {
+          "label": "Gate Wiki: GIGA all-time high",
+          "url": "https://www.gate.com/crypto-wiki/article/giga-chad"
+        }
+      ]
+    },
+    {
+      "ticker": "LIBRA",
+      "date": "2025-02-14",
+      "board": "early25",
+      "ripped": true,
+      "note": "promoted by a head of state, ~$4.5B, -94% in hours; insiders took ~$107M",
+      "sources": [
+        {
+          "label": "Cointelegraph: LIBRA peak ~$4.56B, -94% in ~11 hours, $107M insider cash-out",
+          "url": "https://cointelegraph.com/news/milei-libra-token-scandal-107m-rug-pull"
+        },
+        {
+          "label": "The Block: endorsement retracted after insiders cash out $107M",
+          "url": "https://www.theblock.co/post/341206/argentinian-president-javier-milei-retracts-libra-endorsement-after-insiders-cash-out-107-million"
+        },
+        {
+          "label": "KuCoin: from $4.56B peak to 94% crash",
+          "url": "https://www.kucoin.com/news/articles/from-4-56b-peak-to-94-crash-milei-s-libra-endorsement-triggers-107m-insider-exit"
+        }
+      ]
+    },
+    {
+      "ticker": "BONK",
+      "date": "2025-07-06",
+      "board": "summer25",
+      "note": "its launchpad beat pump.fun, for about a month",
+      "sources": [
+        {
+          "label": "The Block: LetsBONK dethrones Pump.fun (Jul 6, 2025)",
+          "url": "https://www.theblock.co/post/361189/letsbonk-dethrones-pump-fun-with-higher-daily-memecoin-volume-token-launches"
+        },
+        {
+          "label": "The Block: Pump.fun back to 90% of graduations, LetsBonk 3% (Aug 2025)",
+          "url": "https://www.theblock.co/post/366395/pump-fun-fends-off-letsbonk-in-battle-for-top-solana-memecoin-launchpad"
+        }
+      ]
+    },
+    {
+      "ticker": "PUMP",
+      "date": "2025-07-12",
+      "board": "summer25",
+      "note": "pump.fun's own token: ~$500–600M raised in 12 minutes",
+      "sources": [
+        {
+          "label": "The Block: Pump.fun raises $600M in 12 minutes",
+          "url": "https://www.theblock.co/post/362320"
+        },
+        {
+          "label": "Bloomberg: Pump.fun raises $600M within 12 minutes",
+          "url": "https://www.bloomberg.com/news/articles/2025-07-12/memecoin-platform-pump-fun-raises-600-million-within-12-minutes"
+        },
+        {
+          "label": "Cointelegraph: ICO raises $500M, sells out in minutes",
+          "url": "https://cointelegraph.com/news/pump-fun-ico-raises-500m-sells-out-minutes"
+        }
+      ]
+    },
+    {
+      "ticker": "USELESS",
+      "date": "2025-07-15",
+      "board": "summer25",
+      "note": "said it was useless, still reached ~$360M",
+      "sources": [
+        {
+          "label": "Bybit Learn: USELESS hit $0.36, over $360M by mid-July",
+          "url": "https://www.bybit.com/en/learn/memes/what-is-useless-meme-coin"
+        },
+        {
+          "label": "BeInCrypto: USELESS launched on LetsBONK, hits $100M",
+          "url": "https://beincrypto.com/useless-coin-memecoin-solana-letsbonk/"
+        },
+        {
+          "label": "Cryptonews: USELESS peak over $350M",
+          "url": "https://cryptonews.com/exclusives/why-is-useless-being-called-the-1-memecoin-of-2025/"
+        }
+      ]
+    },
+    {
+      "ticker": "WHITEWHALE",
+      "date": "2026-01-01",
+      "board": "early26",
+      "confidence": "low",
+      "note": "pump.fun coin, ~$50M+ over New Year",
+      "sources": [
+        {
+          "label": "ICOBench: WhiteWhale past $35M (Dec 28, 2025)",
+          "url": "https://icobench.com/news/solana-meme-coin-whitewhale-explodes-past-35m/"
+        },
+        {
+          "label": "Phemex: WHITEWHALE explained, launched via pump.fun",
+          "url": "https://phemex.com/academy/what-is-the-white-whale-whitewhale"
+        },
+        {
+          "label": "Blocknews: White Whale explodes",
+          "url": "https://blocknews.com/solana-memecoins-show-signs-of-life-as-white-whale-explodes-here-is-what-traders-are-watching/"
+        }
+      ]
+    },
+    {
+      "ticker": "PIPPIN",
+      "date": "2026-02-26",
+      "board": "early26",
+      "note": "record ~$0.90 on Feb 26, near $800M",
+      "sources": [
+        {
+          "label": "CoinMarketCap: PIPPIN all-time high $0.8964, Feb 26, 2026",
+          "url": "https://coinmarketcap.com/currencies/pippin/"
+        },
+        {
+          "label": "BeInCrypto: PIPPIN price page, ATH Feb 26, 2026",
+          "url": "https://beincrypto.com/price/pippin/"
+        },
+        {
+          "label": "Finviz/Benzinga: PIPPIN up ~170% in a month (Feb 2026)",
+          "url": "https://finviz.com/news/315258/bitcoin-ethereum-keep-bleeding-but-this-2025-winner-has-kept-delivering-returns-this-year-here-is-how-much-pippin-has-shot-up-so-far"
+        }
+      ]
+    },
+    {
+      "ticker": "TROLL",
+      "date": "2026-05-10",
+      "board": "early26",
+      "note": "+77% in a day; 40 wallets held ~43%",
+      "sources": [
+        {
+          "label": "Yellow: TROLL +77% in 24 hours (May 10, 2026)",
+          "url": "https://yellow.com/news/troll-meme-coin-surges-77-percent-solana-community-speculative-volume"
+        },
+        {
+          "label": "Stocktwits: 40 wallets control nearly half the supply",
+          "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/troll-pumps-but-wallets-control-nearly-half-the-supply/cZXeM4gReg6"
+        },
+        {
+          "label": "Phemex: TROLL crossed $100M",
+          "url": "https://phemex.com/blogs/what-is-troll-solana-memecoin"
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "date": "2023-12-31",
+      "sol": 106,
+      "source": "https://www.nasdaq.com/articles/after-a-magnificent-rally-in-2023-is-solana-still-a-buy",
+      "note": "year-end 2023, approx."
+    },
+    {
+      "date": "2024-01-17",
+      "sol": 102,
+      "source": "https://cointelegraph.com/markets/solana-price-rebounds-off-weekly-low-is-90-sol-possible"
+    },
+    {
+      "date": "2024-01-23",
+      "sol": 79,
+      "source": "https://cointelegraph.com/markets/solana-price-rebounds-off-weekly-low-is-90-sol-possible"
+    },
+    {
+      "date": "2024-03-31",
+      "sol": 203,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-04-30",
+      "sol": 127,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-05-31",
+      "sol": 166,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-06-30",
+      "sol": 146,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-07-31",
+      "sol": 172,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-08-31",
+      "sol": 135,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2024-09-30",
+      "sol": 153,
+      "source": "https://walletinvestor.com/currency/solana/interval/1m/"
+    },
+    {
+      "date": "2024-10-31",
+      "sol": 168,
+      "source": "https://walletinvestor.com/currency/solana/interval/1m/"
+    },
+    {
+      "date": "2024-11-21",
+      "sol": 263,
+      "source": "https://www.theblock.co/post/327797/solana-jumps-11-to-reach-all-time-high-amid-market-rally"
+    },
+    {
+      "date": "2024-11-30",
+      "sol": 238,
+      "source": "https://walletinvestor.com/currency/solana/interval/1m/"
+    },
+    {
+      "date": "2024-12-31",
+      "sol": 189,
+      "source": "https://walletinvestor.com/currency/solana/interval/1m/"
+    },
+    {
+      "date": "2025-01-19",
+      "sol": 294,
+      "source": "https://finance.yahoo.com/markets/crypto/articles/solana-sol-reclaim-294-time-134421749.html"
+    },
+    {
+      "date": "2025-01-31",
+      "sol": 232,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2025-02-28",
+      "sol": 148,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2025-03-31",
+      "sol": 125,
+      "source": "https://www.digrin.com/stocks/detail/SOL-USD/price"
+    },
+    {
+      "date": "2025-04-07",
+      "sol": 97,
+      "source": "https://cryptoslate.com/solana-slides-under-100-amid-global-trade-tensions-and-on-chain-activity-slump/",
+      "note": "dipped under $100"
+    },
+    {
+      "date": "2025-10-28",
+      "sol": 194,
+      "source": "https://decrypt.co/346552/bitwise-solana-etf-draws-69m-debut-outpacing-rival-funds-launch"
+    },
+    {
+      "date": "2025-12-15",
+      "sol": 128,
+      "source": "https://decrypt.co/351452"
+    },
+    {
+      "date": "2025-12-31",
+      "sol": 124,
+      "source": "https://walletinvestor.com/currency/solana/interval/1m/"
+    },
+    {
+      "date": "2026-02-28",
+      "sol": 84,
+      "source": "https://www.mexc.com/learn/article/why-did-solana-crash-reasons-history-and-what-comes-next/1",
+      "note": "single source, check"
+    },
+    {
+      "date": "2026-06-20",
+      "sol": 62,
+      "source": "https://www.mexc.com/learn/article/why-did-solana-crash-reasons-history-and-what-comes-next/1",
+      "note": "2026 low near $60, single source, check"
+    },
+    {
+      "date": "2026-07-31",
+      "sol": 75,
+      "source": "https://dolanduck.io/blog/solana-price-july-2026/",
+      "note": "low-quality source, check"
+    },
+    {
+      "date": "2026-08-27",
+      "sol": 110,
+      "source": "https://www.kucoin.com/blog/solana-price-drops-100-sol-rally-pullback"
+    },
+    {
+      "date": "2026-10-29",
+      "sol": 95,
+      "source": "https://247wallst.com/cards/solana-lost-6-78-in-a-day-to-95-37-surrendering-the-100-sol-crypto-move-01m659g27x3xtngka6pjyb82vv"
+    },
+    {
+      "date": "2026-12-04",
+      "sol": 63,
+      "source": "https://coinmarketcap.com/cmc-ai/solana/latest-updates/",
+      "note": "CMC ~$64.87, CoinGecko ~$61.60"
+    }
+  ],
+  "boards": [
+    {
+      "id": "early24",
+      "date": "2024-01-12"
+    },
+    {
+      "id": "spring24",
+      "date": "2024-04-20"
+    },
+    {
+      "id": "winter24",
+      "date": "2024-12-08"
+    },
+    {
+      "id": "early25",
+      "date": "2025-02-20",
+      "worn": 1,
+      "scraps": 2
+    },
+    {
+      "id": "summer25",
+      "date": "2025-07-12",
+      "worn": 1,
+      "scraps": 1
+    },
+    {
+      "id": "early26",
+      "date": "2026-05-10",
+      "worn": 2,
+      "scraps": 1
+    },
+    {
+      "id": "gone",
+      "date": "2026-08-20",
+      "empty": true
+    }
+  ],
+  "otherRoads": [
+    {
+      "ticker": "DOGE",
+      "note": "its own chain, since 2013",
+      "sources": [
+        {
+          "label": "Wikipedia: Dogecoin",
+          "url": "https://en.wikipedia.org/wiki/Dogecoin"
+        },
+        {
+          "label": "Trezor: what is Dogecoin",
+          "url": "https://trezor.io/learn/supported-assets/other-cryptocurrencies/what-is-dogecoin"
+        }
+      ]
+    },
+    {
+      "ticker": "SHIB",
+      "note": "Ethereum, since 2020",
+      "sources": [
+        {
+          "label": "Cointelegraph: the rise of the Dogecoin pretenders",
+          "url": "https://cointelegraph.com/magazine/all-hail-the-shiba-rise-of-dogecoin-pretenders-fueled-by-meme-frenzy"
+        },
+        {
+          "label": "Koinly: DOGE vs SHIB vs FLOKI",
+          "url": "https://koinly.io/blog/doge-vs-shib-vs-floki/"
+        }
+      ]
+    },
+    {
+      "ticker": "FLOKI",
+      "note": "Ethereum and BNB, since 2021",
+      "sources": [
+        {
+          "label": "Koinly: DOGE vs SHIB vs FLOKI",
+          "url": "https://koinly.io/blog/doge-vs-shib-vs-floki/"
+        },
+        {
+          "label": "Messari: FLOKI profile",
+          "url": "https://messari.io/project/floki/profile"
+        }
+      ]
+    },
+    {
+      "ticker": "PEPE",
+      "note": "Ethereum, since 2023",
+      "sources": [
+        {
+          "label": "CoinMarketCap: PEPE",
+          "url": "https://coinmarketcap.com/currencies/pepe/"
+        }
+      ]
+    },
+    {
+      "ticker": "MOG",
+      "note": "Ethereum, since 2023",
+      "sources": [
+        {
+          "label": "Decrypt: Mog Coin sets new all-time high",
+          "url": "https://decrypt.co/240841/mog-coin-sets-new-all-time-high-and-briefly-breaks-into-top-100"
+        }
+      ]
+    },
+    {
+      "ticker": "BRETT",
+      "note": "Base, near $2B in 2024",
+      "sources": [
+        {
+          "label": "BeInCrypto: BRETT all-time high",
+          "url": "https://beincrypto.com/brett-base-meme-coin-all-time-high"
+        },
+        {
+          "label": "Blockworks: Based Brett threatens to flip BONK",
+          "url": "https://blockworks.co/news/base-memecoin-brett-solana-bonk"
+        }
+      ]
+    }
+  ],
+  "critters": [
+    {
+      "animal": "shiba",
+      "coin": "BONK",
+      "date": "2023-12-20",
+      "side": 1
+    },
+    {
+      "animal": "monkey",
+      "coin": "PONKE",
+      "date": "2024-01-02",
+      "side": -1,
+      "prop": "stump"
+    },
+    {
+      "animal": "samo",
+      "coin": "SAMO",
+      "date": "2024-02-01",
+      "side": 1
+    },
+    {
+      "animal": "hatdog",
+      "coin": "WIF",
+      "date": "2024-03-08",
+      "side": 1
+    },
+    {
+      "animal": "cat",
+      "coin": "MEW",
+      "date": "2024-03-28",
+      "side": -1
+    },
+    {
+      "animal": "sloth",
+      "coin": "SLERF",
+      "date": "2024-04-10",
+      "side": 1,
+      "prop": "stump"
+    },
+    {
+      "animal": "kitty",
+      "coin": "MICHI",
+      "date": "2024-05-20",
+      "side": 1
+    },
+    {
+      "animal": "popcat",
+      "coin": "POPCAT",
+      "date": "2024-07-20",
+      "side": 1
+    },
+    {
+      "animal": "hippo",
+      "coin": "MOODENG",
+      "date": "2024-09-25",
+      "side": 1,
+      "prop": "mud"
+    },
+    {
+      "animal": "goat",
+      "coin": "GOAT",
+      "date": "2024-10-20",
+      "side": -1
+    },
+    {
+      "animal": "squirrel",
+      "coin": "PNUT",
+      "date": "2024-11-08",
+      "side": 1,
+      "prop": "stump"
+    },
+    {
+      "animal": "puff",
+      "coin": "FARTCOIN",
+      "date": "2024-12-28",
+      "side": 1
+    },
+    {
+      "animal": "hatdog",
+      "coin": "WIF",
+      "date": "2025-06-01",
+      "side": 1,
+      "mood": "sad"
+    },
+    {
+      "animal": "hippo",
+      "coin": "MOODENG",
+      "date": "2026-01-20",
+      "side": 1,
+      "mood": "sad",
+      "prop": "mud"
+    },
+    {
+      "animal": "shiba",
+      "coin": "BONK",
+      "date": "2026-07-15",
+      "side": 1,
+      "mood": "sad"
+    }
+  ]
+}

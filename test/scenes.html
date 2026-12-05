@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>goodbye — all scenes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>body{margin:0;background:#f4ecdc;font:14px sans-serif}#g{display:grid;grid-template-columns:repeat(4,360px);gap:6px;padding:6px}figure{margin:0}canvas{display:block;border:1px solid #2a2420}figcaption{font-weight:700}</style>
+</head><body><div id="g"></div>
+<script type="module">
+import { SCENES, drawScene, drawBillboardAnimal } from '../js/scenes.js';
+const atlas = new Image(); atlas.src = '../assets/frog/frog-atlas.webp'; await atlas.decode();
+await Promise.race([document.fonts.load('700 20px Caveat'), new Promise(r => setTimeout(r, 1500))]);
+const t = parseFloat(new URLSearchParams(location.search).get('t') || '2.6');
+for (const n of Object.keys(SCENES)) {
+  const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = 360; c.height = 240;
+  drawScene(c, n, t, { atlas }); const cap = document.createElement('figcaption'); cap.textContent = n; f.append(c, cap); document.getElementById('g').appendChild(f);
+}
+const f = document.createElement('figure'); f.style.gridColumn = 'span 4';
+for (const a of ['owl','hedgehog','raccoon','duck','turtle','snail','hamster','bunny','mouse','bear','hippo','squirrel','hatdog','shiba','samo','popcat','cat','kitty','goat','monkey','sloth','puff','book']) { const c = document.createElement('canvas'); c.width = c.height = 80; c.style.display = 'inline-block'; drawBillboardAnimal(c, a); f.appendChild(c); }
+document.getElementById('g').appendChild(f);
+document.title = 'ready';
+</script></body></html>

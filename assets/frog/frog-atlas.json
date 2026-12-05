@@ -1,0 +1,30 @@
+{
+  "cell": [
+    300,
+    340
+  ],
+  "anchor": [
+    140,
+    330
+  ],
+  "frames": [
+    "walk1",
+    "walk2",
+    "walk3",
+    "walk4",
+    "walk5",
+    "walk6",
+    "walk7",
+    "walk8",
+    "idle",
+    "walkkey",
+    "sigh",
+    "wave",
+    "walk2r",
+    "walk3r",
+    "walk4r",
+    "walk5r",
+    "walk6r",
+    "walk7r"
+  ]
+}

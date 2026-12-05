@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>goodbye ($GOODBYE)</title>
+<meta name="description" content="A frog packs its underwear on a stick and walks away from three years on Solana. $GOODBYE.">
+<meta name="theme-color" content="#f4ecdc">
+<meta property="og:title" content="goodbye ($GOODBYE)">
+<meta property="og:description" content="A farewell walk through three years on Solana.">
+<link rel="icon" href="assets/frog/walk1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="assets/frog/frog-atlas.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // choose the view before first paint: the walk, or the static timeline for reduced motion / ?list
+  // ?walk forces the walk even with reduced motion on
+  if (!/[?&]walk\b/.test(location.search) && (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]list\b/.test(location.search))) document.documentElement.classList.add('pre-list');
+</script>
+</head>
+<body class="walking">
+
+<div id="stage">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div id="roadside"></div>
+  <div id="shadow"></div>
+  <div id="frog" role="button" tabindex="0" aria-label="the frog, carrying its underwear on a stick. tap to make it wave"></div>
+  <div id="thought" aria-live="polite"><button type="button"><span class="t"></span><small>tap to remember</small></button><div class="dots"><i style="width:12px;height:12px;right:0;top:0"></i><i style="width:7px;height:7px;right:-10px;top:14px"></i></div></div>
+  <div id="speech"><div class="bub">goodbye</div></div>
+  <div id="paper"></div>
+  <div id="hint">scroll, hold ↑, or press and hold to walk · tap the frog, the signs and the notes</div>
+  <div id="controls"><button id="autoBtn" class="ink-btn" aria-pressed="false">auto-walk</button><button id="speedBtn" class="ink-btn" type="button" aria-label="walking speed: normal. tap for faster" title="walking speed">1×</button><button id="skipBtn" class="ink-btn" type="button">skip to the end</button></div>
+  <button id="soundBtn" class="ink-btn" aria-pressed="false" aria-label="sound off. turn sound on" title="sound">🔇</button>
+</div>
+
+<header id="hud">
+  <h1>goodbye <small>$GOODBYE</small></h1>
+  <div id="bar" aria-hidden="true"><div id="fill"></div></div>
+  <div id="now">Dec 2023<span></span></div>
+</header>
+
+<main id="list" aria-label="the timeline">
+  <h1>goodbye</h1>
+  <p class="lede">Three years on Solana, December 2023 to December 2026. Tap a memory to open it.</p>
+  <div id="listItems"></div>
+</main>
+
+<section id="ending" aria-label="goodbye">
+  <div class="wrap">
+    <svg id="lettering" viewBox="0 0 620 200" role="img" aria-label="goodbye"><path class="spark" d="M48 66C52.68 87.32 52.68 87.32 74 92C52.68 96.68 52.68 96.68 48 118C43.32 96.68 43.32 96.68 22 92C43.32 87.32 43.32 87.32 48 66Z"/><path class="spark" d="M572 74C576.32 93.68 576.32 93.68 596 98C576.32 102.32 576.32 102.32 572 122C567.68 102.32 567.68 102.32 548 98C567.68 93.68 567.68 93.68 572 74Z"/><text x="310" y="136" text-anchor="middle">goodbye</text><path class="swoosh" d="M150 178 Q 300 146 470 150"/></svg>
+    <p class="sub">thanks for the memories.</p>
+    <div class="btns">
+      <button id="caBtn" class="ink-btn" type="button">copy CA: coming soon</button>
+      <a id="pumpBtn" class="ink-btn" href="https://pump.fun" target="_blank" rel="noopener noreferrer"><span class="pill mini" aria-hidden="true"><i></i></span>pump.fun</a>
+      <a id="xBtn" class="ink-btn" href="#" target="_blank" rel="noopener noreferrer">X</a>
+      <button id="againBtn" class="ink-btn" type="button">walk again</button>
+    </div>
+    <form class="say" id="sayForm" autocomplete="off">
+      <h2>say your goodbye</h2>
+      <p>One line about what you're leaving behind. You'll get a picture of the frog with it. Made on your device, nothing is saved or sent.</p>
+      <div class="line">
+        <label class="visually-hidden" for="sayInput">what are you leaving behind?</label>
+        <input id="sayInput" maxlength="90" placeholder="my 400 dead coins and the group chat" required>
+        <button class="ink-btn" type="submit">make it</button>
+      </div>
+      <div class="out" id="sayOut">
+        <img alt="the frog walking away with your goodbye line">
+        <div class="btns" style="margin:0">
+          <a class="ink-btn" id="dlBtn" download="goodbye.png" href="#">download</a>
+          <button class="ink-btn" id="shareBtn" type="button" hidden>share</button>
+        </div>
+      </div>
+    </form>
+    <div class="farewell" aria-hidden="true">
+      <svg class="sky" viewBox="0 0 600 230" preserveAspectRatio="xMidYMax meet">
+        <path class="spark" d="M90 54C92.88 67.12 92.88 67.12 106 70C92.88 72.88 92.88 72.88 90 86C87.12 72.88 87.12 72.88 74 70C87.12 67.12 87.12 67.12 90 54Z"/><path class="spark" d="M500 76C502.52 87.48 502.52 87.48 514 90C502.52 92.52 502.52 92.52 500 104C497.48 92.52 497.48 92.52 486 90C497.48 87.48 497.48 87.48 500 76Z"/>
+        <path class="cloud" d="M20 196 H 210 Q 222 196 220 182 Q 216 160 192 166 Q 186 128 150 130 Q 124 108 98 128 Q 70 120 62 150 Q 30 150 32 176 Q 12 180 20 196 Z"/>
+        <path class="cloud" d="M380 196 H 580 Q 594 194 588 176 Q 582 160 560 166 Q 556 134 524 136 Q 504 114 478 132 Q 450 126 446 156 Q 414 156 414 178 Q 384 178 380 196 Z"/>
+        <path class="hill" d="M130 216 Q 300 126 470 216 Z"/><path class="hill2" d="M190 216 Q 300 160 410 216 Z"/>
+        <path class="ground" d="M70 226 Q 300 186 530 226"/>
+      </svg>
+      <div class="endfrog"></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="memory" aria-labelledby="memTitle">
+  <button class="close" type="button" aria-label="close">✕</button>
+  <canvas width="720" height="480" aria-hidden="true"></canvas>
+  <div class="date"></div>
+  <h2 id="memTitle"></h2>
+  <p class="txt"></p>
+  <ul class="src"></ul>
+  <p class="feel" hidden>This one is how it felt, not a news event.</p>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
